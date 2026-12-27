@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margaret &middot; care communication simulation</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<div id="banner" class="banner hidden" role="status"></div>
+
+<header class="top">
+  <div class="brand">
+    <div class="avatar" aria-hidden="true">M</div>
+    <div class="brand-text">
+      <h1>Margaret</h1>
+      <p>Care communication simulation &middot; fictional resident &middot; no real data</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <label class="switch">
+      <input type="checkbox" id="trainerToggle">
+      <span>Trainer view</span>
+    </label>
+    <button id="endBtn" class="ghost" disabled>End &amp; get feedback</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="stage">
+
+    <div id="startScreen" class="start">
+      <h2>Morning shift, room 12</h2>
+      <p class="lede">
+        Margaret is 82, has mild memory loss, and does not want a shower. Your job is not to win
+        the argument. Talk to her the way you would talk to a person who is allowed to say no.
+      </p>
+      <ul class="start-list">
+        <li><strong>Speak</strong> and she answers out loud. Headphones help.</li>
+        <li><strong>Six to ten turns</strong> is enough to see her change.</li>
+        <li><strong>End the session</strong> and you get feedback on communication, consent and dignity.</li>
+      </ul>
+      <label class="check">
+        <input type="checkbox" id="consentBox">
+        <span>I understand Margaret is a fictional character, that nothing here is a real resident's
+        data, and that my microphone is used only while I hold the button.</span>
+      </label>
+      <button id="startBtn" class="primary" disabled>Start the simulation</button>
+      <p class="fine">Nothing is saved. Audio is transcribed in memory and then dropped.</p>
+    </div>
+
+    <div id="chat" class="chat hidden" aria-live="polite"></div>
+
+    <div id="feedback" class="feedback hidden"></div>
+  </section>
+
+  <aside id="trainer" class="trainer hidden" aria-label="Trainer view">
+    <h3>Trainer view</h3>
+    <p class="hint">What the system is reading, while you talk. Not part of the roleplay.</p>
+
+    <div class="stat">
+      <span class="stat-label">Mode</span>
+      <span id="tvMode" class="pill pill-neutral">In character</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Last approach</span>
+      <span id="tvApproach" class="pill pill-neutral">&ndash;</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Pace</span>
+      <span id="tvPace" class="stat-value">&ndash;</span>
+    </div>
+
+    <div class="rapport">
+      <div class="rapport-head">
+        <span class="stat-label">Rapport</span>
+        <span id="tvRapport" class="stat-value">0</span>
+      </div>
+      <div class="bar"><div id="tvBar" class="bar-fill"></div></div>
+      <p id="tvFeeling" class="hint">polite but wary</p>
+    </div>
+
+    <div class="facts">
+      <span class="stat-label">What she remembers</span>
+      <ul id="tvFacts" class="facts-list"><li class="empty">nothing yet</li></ul>
+    </div>
+
+    <div class="stat">
+      <span class="stat-label">Asked permission</span>
+      <span id="tvPermission" class="stat-value">no</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Shower</span>
+      <span id="tvShower" class="stat-value">not agreed</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Safety pauses</span>
+      <span id="tvPauses" class="stat-value">0</span>
+    </div>
+  </aside>
+</main>
+
+<footer id="composer" class="composer hidden">
+  <button id="micBtn" class="mic" aria-label="Start talking">
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+      <path fill="currentColor" d="M12 15a3.5 3.5 0 0 0 3.5-3.5V6a3.5 3.5 0 1 0-7 0v5.5A3.5 3.5 0 0 0 12 15Z"/>
+      <path fill="currentColor" d="M18 11.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.92V20H8.5a1 1 0 1 0 0 2h7a1 1 0 1 0 0-2H13v-2.58a6 6 0 0 0 5-5.92Z"/>
+    </svg>
+  </button>
+  <div class="composer-main">
+    <div id="status" class="status" aria-live="polite">Ready when you are</div>
+    <form id="typeForm" class="type-form">
+      <input id="typeInput" type="text" placeholder="Or type what you would say&hellip;" autocomplete="off">
+      <button type="submit" class="send">Send</button>
+    </form>
+  </div>
+  <div class="composer-actions">
+    <button id="resumeBtn" class="ghost hidden">Resume</button>
+    <button id="resetBtn" class="ghost">Restart</button>
+  </div>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
