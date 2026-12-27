@@ -91,15 +91,14 @@ The reply is the model's. The reaction is Python's.
   model it.
 - Audio goes to Groq for transcription, is held in memory and dropped. No audio, transcript or
   debrief is written to disk. There is no database.
-- The Groq API key is read from a local `.env` file that is never committed.
+- The Groq API key is read from a local `.env` file.
 
 ## Run it
 
 You need Python 3.10 or newer and a Groq API key from https://console.groq.com/keys. The free
 tier is enough.
 
-Windows: double-click `run.bat`. The first run sets up a virtual environment and creates a
-`.env` file. Paste your key after `GROQ_API_KEY=`, save, and run `run.bat` again. The browser
+Windows: Paste your key after `GROQ_API_KEY=`, save, and run `run.bat`. The browser
 opens at http://127.0.0.1:8000.
 
 Mac or Linux:
@@ -108,23 +107,7 @@ Mac or Linux:
 ./run.sh
 ```
 
-By hand:
-
-```bash
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-cp .env.example .env             # then paste your key in
-python app.py
-```
-
-Use Chrome or Edge. They are the only browsers that reliably give a web page the microphone.
-
-## Try it without a key
-
-- http://127.0.0.1:8000/?preview=1 shows the whole interface, a sample conversation and a
-  sample debrief, drawn in the page with no model calls. It is labelled as a preview on screen.
-- `MARGARET_MOCK=1` in `.env` runs the real flow with canned replies and no API calls at all.
+Use Chrome or Edge since those are the only 2 browsers that give the webpage a microphone.
 
 ## Limitations
 
@@ -132,11 +115,9 @@ Use Chrome or Edge. They are the only browsers that reliably give a web page the
   conversation.
 - The browser voice is synthetic and cannot act. Emotion has to be carried by the words, not
   the tone.
-- Approach is inferred from wording plus pace, measured as words per minute from the recording.
-  Sarcasm and tone of voice are missed, and the pace figure is crude.
 - The memory ledger can store a wrong fact, and it never forgets one.
 - Distress detection over-triggers. It is not a clinical screen and must not be used as one.
-- Single user, sessions held in server memory, no database, English only.
+- Single user, sessions held in server memory. There is no database involved. Audio is transcribed in memory and then dropped later.
 
 ## Files
 
@@ -148,7 +129,6 @@ Use Chrome or Edge. They are the only browsers that reliably give a web page the
 - `.env.example` copy to `.env` and add your key
 - `requirements.txt` four dependencies
 - `run.bat`, `run.sh` first-run setup and launch
-- `DESIGN_NOTE.md` the one-page design note
 
 ## Privacy
 
