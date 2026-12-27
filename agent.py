@@ -19,8 +19,7 @@ import llm
 import prompts
 
 OPENING_LINE = (
-    "Oh - hello. You must be the new one. Come in, come in. Mind the rug, it's got a mind "
-    "of its own."
+    "Hello. You must be the new one. Come on in. Mind the rug, people trip on it often "
 )
 
 RESUME_LINE = "Take your time, love. There's no rush in this room."
